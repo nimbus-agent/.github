@@ -57,9 +57,6 @@ There is also a signed apt / dnf repository, and direct `.msi`, `.pkg`, `.deb`, 
 | [**nimbus-web-clipper**](https://github.com/nimbus-agent/nimbus-web-clipper) | Chrome + Firefox (MV3) extension: recognises the page you are on and runs the agents against it; also clips articles and selections into your index |
 | [**create-nimbus-connector**](https://github.com/nimbus-agent/create-nimbus-connector) | Scaffolding generator for first-party-style MCP connectors |
 | [**nimbus-trust**](https://github.com/nimbus-agent/nimbus-trust) | The signed trust feed every install applies: key revocations, takedowns and verified publishers |
-| [**nimbus-security**](https://github.com/nimbus-agent/nimbus-security) | Security model and vulnerability disclosure |
-| [**nimbus-benchmarks**](https://github.com/nimbus-agent/nimbus-benchmarks) | Public performance benchmarks and trend dashboards |
-| [**awesome-nimbus**](https://github.com/nimbus-agent/awesome-nimbus) | Curated connectors, recipes, extensions and community resources |
 | [**homebrew-tap**](https://github.com/nimbus-agent/homebrew-tap) · [**scoop-bucket**](https://github.com/nimbus-agent/scoop-bucket) · [**linux-repo**](https://github.com/nimbus-agent/linux-repo) | Distribution channels: Homebrew, Scoop and the signed apt / yum repository |
 
 How the pieces fit together: [ECOSYSTEM.md](https://github.com/nimbus-agent/.github/blob/main/ECOSYSTEM.md).
@@ -68,7 +65,7 @@ How the pieces fit together: [ECOSYSTEM.md](https://github.com/nimbus-agent/.git
 
 Security is enforced as code, not convention. Nimbus keeps a numbered catalogue of [security invariants](https://github.com/nimbus-agent/Nimbus/blob/main/docs/SECURITY-INVARIANTS.md), and each one has a production wiring site, a docs entry and an enforcement test that land in the same commit. Static structure audits fail the build before the tests run. Secret scanning with push protection, SHA-pinned GitHub Actions, signed releases and immutable release tags back the supply chain.
 
-Found something? Please report it privately through a [security advisory](https://github.com/nimbus-agent/Nimbus/security/advisories) on the Nimbus repo. The policy is in [nimbus-security](https://github.com/nimbus-agent/nimbus-security).
+Found something? Please report it privately through a [security advisory](https://github.com/nimbus-agent/Nimbus/security/advisories) on the Nimbus repo. The policy is in [`SECURITY.md`](https://github.com/nimbus-agent/Nimbus/blob/main/docs/SECURITY.md#reporting-a-vulnerability).
 
 ## Get involved
 

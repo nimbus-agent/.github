@@ -80,7 +80,6 @@ here — this document says what exists, not what happens next.
 | --- | --- |
 | `create-nimbus-connector` | Scaffolding generator for first-party-style MCP connectors |
 | [`nimbus-mcp-servers`](https://github.com/nimbus-agent/nimbus-mcp-servers) | The first-party connectors, published as one package; each also runs standalone for any MCP client. Run standalone, a connector has no gateway around it: no vault, no sandbox and no egress ledger. That repository's `NOTICE` says exactly what it keeps |
-| [`awesome-nimbus`](https://github.com/nimbus-agent/awesome-nimbus) | Curated list of connectors, recipes, extensions and resources |
 
 ### Distribution
 
@@ -97,14 +96,13 @@ Windows also ships through winget; installers are built in the `Nimbus` repo.
 | Repo | Role |
 | --- | --- |
 | [`.github`](https://github.com/nimbus-agent/.github) | Org profile, shared community-health defaults, CLA, this document |
-| [`nimbus-security`](https://github.com/nimbus-agent/nimbus-security) | Public security model, invariant catalogue, vulnerability disclosure |
-| [`nimbus-benchmarks`](https://github.com/nimbus-agent/nimbus-benchmarks) | Public performance benchmarks and trend dashboards |
 | [`nimbus-trust`](https://github.com/nimbus-agent/nimbus-trust) | The signed trust feed every install applies: key revocations, takedowns and verified publishers |
 
 ### Retired
 
 Five repositories held only a vision and a build prompt, and were retired on
-2026-11-12. Each row says where its work went.
+2026-11-12. Three more that nothing read were archived on 2026-12-03, together
+with `nimbus-connector-registry`. Each row says where its work went.
 
 | Repo | What happened |
 | --- | --- |
@@ -113,6 +111,9 @@ Five repositories held only a vision and a build prompt, and were retired on
 | `nimbus-connector-registry` | The registry shipped inside the gateway instead, [Phase 9.5](https://github.com/nimbus-agent/Nimbus/blob/main/docs/roadmap.md#phase-95--marketplace-registry) |
 | `nimbus-raycast` | Not planned; see [Rejected Directions](https://github.com/nimbus-agent/Nimbus/blob/main/docs/roadmap.md#rejected-directions) |
 | `nimbus-recipes` | Not planned as a gallery; recipes remain a share kind in the gateway. See [Rejected Directions](https://github.com/nimbus-agent/Nimbus/blob/main/docs/roadmap.md#rejected-directions) |
+| `nimbus-security` | Archived 2026-12-03; the disclosure policy, scope and safe harbor are in the gateway's [`SECURITY.md`](https://github.com/nimbus-agent/Nimbus/blob/main/docs/SECURITY.md#reporting-a-vulnerability) |
+| `awesome-nimbus` | Archived 2026-12-03: a curated list that never had a community entry |
+| `nimbus-benchmarks` | Archived 2026-12-03: it never published anything; the perf history is the `Nimbus` repo's `perf-data` branch |
 
 ## Where planning lives
 

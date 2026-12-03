@@ -1,10 +1,9 @@
 # Security Policy
 
 Security is a first-class concern across all Nimbus projects. The full security
-model, threat model, invariant catalogue, and coordinated-disclosure process
-live in one place:
+model, threat model and coordinated-disclosure process live in one place:
 
-➡️ **https://github.com/nimbus-agent/nimbus-security**
+➡️ **https://github.com/nimbus-agent/Nimbus/blob/main/docs/SECURITY.md**
 
 ## Reporting a vulnerability
 
@@ -26,5 +25,5 @@ prioritised by severity, and we will agree a coordinated-disclosure timeline
 with you rather than sitting on a report. There is no bug-bounty programme.
 
 Full policy, scope and safe-harbor terms:
-[nimbus-security/SECURITY.md](https://github.com/nimbus-agent/nimbus-security/blob/main/SECURITY.md).
+[Nimbus/docs/SECURITY.md](https://github.com/nimbus-agent/Nimbus/blob/main/docs/SECURITY.md#reporting-a-vulnerability).
 Thank you for helping keep Nimbus and its users safe.
