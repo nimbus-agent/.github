@@ -68,7 +68,7 @@ Where the capability reaches a human.
 | [`nimbus-web-clipper`](https://github.com/nimbus-agent/nimbus-web-clipper) | Chrome + Firefox MV3 extension, over the gateway's paired HTTP surface |
 | [`nimbus-mcp`](https://github.com/nimbus-agent/nimbus-mcp) | Launcher for the Nimbus MCP server: gives any MCP client your local index and the built-in agents |
 
-The CLI and TUI ship inside the `Nimbus` repo rather than separately.
+The CLI, TUI and the Tauri desktop app (experimental and unsigned, bundling the gateway and CLI) ship inside the `Nimbus` repo rather than separately.
 
 Which surface comes next is decided in the gateway's
 [roadmap](https://github.com/nimbus-agent/Nimbus/blob/main/docs/roadmap.md), not
@@ -89,7 +89,7 @@ here — this document says what exists, not what happens next.
 | [`scoop-bucket`](https://github.com/nimbus-agent/scoop-bucket) | Scoop bucket (Windows) |
 | [`linux-repo`](https://github.com/nimbus-agent/linux-repo) | GPG-signed apt/yum repository, published per stable release |
 
-Windows also ships through winget; installers are built in the `Nimbus` repo.
+Windows also ships through winget; installers are built in the `Nimbus` repo. The desktop app is downloaded from each release; from the first release after v12.6.0 it is also published to the Homebrew tap (`nimbus-desktop` cask) and winget (`NimbusAgent.NimbusDesktop`).
 
 ### Project infrastructure
 

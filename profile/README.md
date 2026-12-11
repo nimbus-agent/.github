@@ -38,11 +38,13 @@ scoop bucket add nimbus https://github.com/nimbus-agent/scoop-bucket
 scoop install nimbus                          # Windows (Scoop)
 ```
 
+Desktop app (experimental, unsigned): download it from the [latest release](https://github.com/nimbus-agent/Nimbus/releases/latest); see the [desktop section of the install guide](https://nimbus-agent.dev/user-guide/install/#desktop-app-experimental).
+
 There is also a signed apt / dnf repository, and direct `.msi`, `.pkg`, `.deb`, `.rpm` and AppImage downloads, all checksummed and GPG-signed. See the [install guide](https://github.com/nimbus-agent/Nimbus/blob/main/docs/install.md).
 
 **Bring your agent:** `nimbus agent install claude-code` (or `codex`, `cursor`, `vscode`) writes the Nimbus MCP entry into that agent's own config after showing you every change. Any other MCP client can use `npx -y @nimbus-dev/mcp`.
 
-**Clients:** the CLI and TUI, a [VS Code extension](https://github.com/nimbus-agent/nimbus-vscode) and a [browser web clipper](https://github.com/nimbus-agent/nimbus-web-clipper) (Chrome + Firefox). A Tauri 2.0 desktop app is built but not yet released; it is planned as `desktop-v0.1.0`. Every client talks to the Gateway over local JSON-RPC 2.0 IPC.
+**Clients:** the CLI and TUI, a [VS Code extension](https://github.com/nimbus-agent/nimbus-vscode) and a [browser web clipper](https://github.com/nimbus-agent/nimbus-web-clipper) (Chrome + Firefox). A Tauri 2.0 desktop app (experimental and unsigned, bundling the gateway and CLI) ships with each release and updates itself. Every client talks to the Gateway over local JSON-RPC 2.0 IPC.
 
 ## Repositories
 
