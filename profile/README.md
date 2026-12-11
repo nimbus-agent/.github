@@ -38,7 +38,7 @@ scoop bucket add nimbus https://github.com/nimbus-agent/scoop-bucket
 scoop install nimbus                          # Windows (Scoop)
 ```
 
-Desktop app (experimental, unsigned): `brew install --cask nimbus-agent/tap/nimbus-desktop` (macOS) or `winget install NimbusAgent.NimbusDesktop` (Windows); see the [desktop section of the install guide](https://nimbus-agent.dev/user-guide/install/#desktop-app-experimental).
+Desktop app (experimental, unsigned): download it from the [latest release](https://github.com/nimbus-agent/Nimbus/releases/latest); see the [desktop section of the install guide](https://nimbus-agent.dev/user-guide/install/#desktop-app-experimental).
 
 There is also a signed apt / dnf repository, and direct `.msi`, `.pkg`, `.deb`, `.rpm` and AppImage downloads, all checksummed and GPG-signed. See the [install guide](https://github.com/nimbus-agent/Nimbus/blob/main/docs/install.md).
 

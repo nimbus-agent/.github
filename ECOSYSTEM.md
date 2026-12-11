@@ -89,7 +89,7 @@ here — this document says what exists, not what happens next.
 | [`scoop-bucket`](https://github.com/nimbus-agent/scoop-bucket) | Scoop bucket (Windows) |
 | [`linux-repo`](https://github.com/nimbus-agent/linux-repo) | GPG-signed apt/yum repository, published per stable release |
 
-Windows also ships through winget; installers are built in the `Nimbus` repo. The desktop app is also in the Homebrew tap (`nimbus-desktop` cask) and winget (`NimbusAgent.NimbusDesktop`).
+Windows also ships through winget; installers are built in the `Nimbus` repo. The desktop app is downloaded from each release; from the first release after v12.6.0 it is also published to the Homebrew tap (`nimbus-desktop` cask) and winget (`NimbusAgent.NimbusDesktop`).
 
 ### Project infrastructure
 
