@@ -24,7 +24,7 @@ nimbus demo                 # or try a seeded synthetic org first, isolated from
 
 ## Other principles
 
-- 🔑 **No plaintext credentials.** In the gateway, secrets live only in the OS vault (Windows DPAPI / macOS Keychain / Linux libsecret), never in logs, IPC or config.
+- 🔑 **No plaintext credentials.** In the gateway, secrets live only in the OS vault (Windows DPAPI / macOS Keychain / Linux libsecret), never in logs or config. They cross local IPC only on a connection that has proven it can read the gateway's key file.
 - 🔌 **MCP in both directions.** Every integration is a Model Context Protocol connector, sandboxed per OS, and the engine never calls a cloud API directly. Nimbus is also an MCP *server*, so any MCP client can reach your index and the built-in agents.
 - 🖥️ **Platform equality.** Windows, macOS and Linux are first-class, and every PR gates on all three.
 - 🏠 **Local inference.** With Ollama, `nimbus ask` runs entirely offline. Telemetry is opt-in and off by default.
