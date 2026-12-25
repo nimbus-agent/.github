@@ -111,6 +111,14 @@
       "created_at": "2026-12-21T07:10:35Z",
       "repoId": 1203554064,
       "pullRequestNo": 2461
+    },
+    {
+      "name": "wakashegepromax",
+      "id": 8965283,
+      "comment_id": 8061857644,
+      "created_at": "2026-12-25T09:08:26Z",
+      "repoId": 1203554064,
+      "pullRequestNo": 2330
     }
   ]
 }
