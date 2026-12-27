@@ -17,10 +17,10 @@ nimbus demo                 # or try a seeded synthetic org first, isolated from
 ## Know · Act · Prove
 
 - 🧠 **Know.** A headless Gateway keeps a private SQLite index of your tools on your machine: source control, CI/CD, cloud, monitoring, incidents, tickets and chat, across about 100 services. Cloud services are connectors, never the system of record. There is no Nimbus server.
-- ✋ **Act.** Every write, send or delete stops at a human-in-the-loop gate that lives in the executor, not in a prompt, so it cannot be talked or configured away. You see a typed preview and the target's current state before anything changes. Outside coding agents (Claude Code, Codex, any MCP client) can *propose* only the connector writes you approved for them by name, and you approve each one in `nimbus approvals`.
+- ✋ **Act.** Every write, send or delete stops at a human-in-the-loop gate that lives in the executor, not in a prompt, so it cannot be talked or configured away. You see a typed preview and the target's current state before anything changes. Outside coding agents (Claude Code, Codex, any MCP client) can *propose* only the connector writes you approved for them by name, and you approve each one in `nimbus approvals` or in the desktop app.
 - 🧾 **Prove.** Every action Nimbus dispatches is written to an append-only, BLAKE3-chained egress ledger *before* it goes out. `nimbus prove --since 24h` shows what Nimbus dispatched, and `nimbus prove --by-proposer` breaks it down by agent.
 
-**What it does not guard:** the gate and the ledger cover actions that pass through Nimbus. An agent that holds its own credentials or can run commands can act outside it. Until desktop approval ships, an agent that can run commands in your terminal can still approve its own proposals. The ledger records dispatched actions, not network traffic, and agent labels are the client's own claim, always shown as UNVERIFIED.
+**What it does not guard:** the gate and the ledger cover actions that pass through Nimbus. An agent that holds its own credentials or can run commands can act outside it. By default, an agent that can run commands in your terminal can also approve its own proposals. To close that route, set `approve_in = "desktop"` under `[mcp_sink]` in `nimbus.toml`: only the desktop app can then approve them. It does not stop a program under your account that edits that file or imitates the app. The ledger records dispatched actions, not network traffic, and agent labels are the client's own claim, always shown as UNVERIFIED.
 
 ## Other principles
 
