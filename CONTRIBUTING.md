@@ -28,6 +28,15 @@ specific instructions — when present, that file takes precedence.
 All participation is governed by our [Code of Conduct](./CODE_OF_CONDUCT.md).
 Be respectful and constructive.
 
+## Contributor License Agreement
+
+Contributions need the Contributor License Agreement (CLA), signed once. On your
+first pull request, comment exactly
+`I have read the CLA Document and I hereby sign the CLA`. That signs the
+[Individual CLA](https://github.com/nimbus-agent/.github/blob/main/CLA/ICLA.md).
+If you contribute for a company, see the
+[Corporate CLA](https://github.com/nimbus-agent/.github/blob/main/CLA/CCLA.md).
+
 ## License
 
 By contributing, you agree that your contributions are licensed under the same
