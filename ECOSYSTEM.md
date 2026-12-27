@@ -89,7 +89,7 @@ here — this document says what exists, not what happens next.
 | [`scoop-bucket`](https://github.com/nimbus-agent/scoop-bucket) | Scoop bucket (Windows) |
 | [`linux-repo`](https://github.com/nimbus-agent/linux-repo) | GPG-signed apt/yum repository, published per stable release |
 
-Windows also ships through winget; installers are built in the `Nimbus` repo. The desktop app is downloaded from each release or installed from the Homebrew tap (`nimbus-desktop` cask). Each release is also submitted to winget (`NimbusAgent.NimbusDesktop`), where the first version is still waiting for a moderator.
+Windows also ships through winget; installers are built in the `Nimbus` repo. The desktop app is downloaded from each release or installed from the Homebrew tap (`nimbus-desktop` cask). Winget (`NimbusAgent.NimbusDesktop`) still has its first version waiting for a moderator, and releases cut meanwhile are not submitted.
 
 ### Project infrastructure
 
@@ -146,7 +146,8 @@ vault, sandbox or ledger around it (see `nimbus-mcp-servers`' `NOTICE`).
 2. **Human-in-the-loop is structural** — the consent gate lives in the execution
    engine, not in a prompt. It cannot be bypassed or configured away.
 3. **No plaintext credentials** — secrets live only in the OS vault (Windows
-   DPAPI / macOS Keychain / Linux libsecret). Never in logs or config, and over
+   DPAPI / macOS Keychain / Linux libsecret) or, on
+   Linux and only if you choose it, in one encrypted file. Never in logs or config, and over
    IPC only on a local connection that has proven it can read the gateway's key
    file.
 4. **MCP as the connector standard** — the engine never calls a cloud API directly.
