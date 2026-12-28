@@ -33,7 +33,7 @@ case "${TOOL}" in
     ;;
 esac
 
-if [ -z "${PUBLISH_TOKEN}" ]; then
+if [[ -z "${PUBLISH_TOKEN}" ]]; then
   # An unset secret cannot be assessed as live or revoked, and nobody is asked about it. `dead` is
   # reserved for a rejection by a reachable service: here it would be a false revocation alarm.
   # Whether an unconfigured token is a hard failure is the caller's call.
@@ -44,7 +44,7 @@ fi
 
 verify_token >/dev/null 2>&1
 code=$?
-if [ "$code" -eq 0 ]; then
+if [[ "$code" -eq 0 ]]; then
   echo "status=ok" >> "$GITHUB_OUTPUT"
   echo "probe ${TOOL} (${NAMESPACE}): ok"
   exit 0
@@ -54,7 +54,7 @@ fi
 # rate-limiting look identical. Only call it dead if the service is reachable; otherwise report
 # indeterminate, so the caller warns instead of raising a false revocation alarm.
 http="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$reach_url" 2>/dev/null)"
-if [ "$http" = "200" ]; then
+if [[ "$http" == "200" ]]; then
   echo "status=dead" >> "$GITHUB_OUTPUT"
   echo "probe ${TOOL} (${NAMESPACE}): failed (exit=${code}) and service reachable -> dead"
 else
