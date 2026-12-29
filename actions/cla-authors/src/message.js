@@ -4,6 +4,7 @@ export const MARKER = "<!-- nimbus-cla-authors -->";
 const SIGN = "I have read the CLA Document and I hereby sign the CLA";
 const HELP =
   "https://docs.github.com/en/pull-requests/how-tos/commit-changes/troubleshooting-commits#commits-are-not-linked-to-any-user";
+const SQUASH = "The bot reads only the first 100 commits: with 100 or more, please squash them first.";
 const MOST_NAMED = 10;
 
 function list(names) {
@@ -25,13 +26,14 @@ export function problemsOf(verdict) {
   }
   if (verdict.unsignedOpener !== null) {
     problems.push(
-      `**@${verdict.unsignedOpener} opened this pull request and has not signed the agreement.** The bot asks only the authors of commits. Please add one commit written with your own account; it may be empty: \`git commit --allow-empty -m "chore: sign the agreement"\`. The bot then asks you to sign.`,
+      `**@${verdict.unsignedOpener} opened this pull request and has not signed the agreement.** The bot asks only the authors of commits. Please add one commit written with your own account; it may be empty: \`git commit --allow-empty -m "chore: sign the agreement"\`. The bot then asks you to sign. ${SQUASH}`,
     );
   }
   const others = verdict.unsigned.filter((login) => login !== verdict.unsignedOpener);
   if (others.length > 0) {
+    const logins = list(others.map((login) => `@${login}`));
     problems.push(
-      `**These authors have not signed the agreement:** ${list(others.map((login) => `@${login}`))}. They sign by commenting exactly: \`${SIGN}\`. The bot reads the first 100 commits, so with more of them please squash first.`,
+      `**These authors have not signed the agreement:** ${logins}. They sign by commenting exactly: \`${SIGN}\`. ${SQUASH}`,
     );
   }
   if (verdict.unread > 0) {

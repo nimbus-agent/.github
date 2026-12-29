@@ -35,12 +35,19 @@ async function tell(github, pull, problems) {
   }
 }
 
-/** Judges one pull request and tells the contributor. Returns the problems, none when it may be merged. */
-export async function check({ github, repo, number, signatures, exceptions, warn }) {
+/**
+ * Judges one pull request and tells the contributor. Returns the problems, none when it may be merged.
+ *
+ * The result lands on `head`, the commit this run started for, but GitHub answers with the pull request as it is now.
+ * After another push the two differ, and a verdict on the new commits must not turn the old one green.
+ */
+export async function check({ github, repo, number, head, signatures, exceptions, warn }) {
+  const commits = await github.all(`/repos/${repo}/pulls/${number}/commits`);
   const pull = await github.request("GET", `/repos/${repo}/pulls/${number}`);
+  if (pull.head.sha !== head) throw new Error("a newer push has a check of its own");
   const verdict = judge({
     opener: pull.user,
-    commits: await github.all(`/repos/${repo}/pulls/${number}/commits`),
+    commits,
     commitCount: pull.commits,
     signedIds: await signedIds(github, signatures),
     exceptions,
@@ -60,7 +67,13 @@ export function exceptionsFrom(text) {
   return new Set(logins.filter((login) => login !== ""));
 }
 
-if (process.env["NODE_ENV"] !== "test" && process.argv[1]?.endsWith("main.js")) {
+/** A line for the log of the run. A line break in the text would start a command of its own. */
+export function annotation(kind, text) {
+  const line = text.replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");
+  return `::${kind}::${line}`;
+}
+
+if (process.argv[1]?.endsWith("main.js")) {
   const event = JSON.parse(readFileSync(process.env["GITHUB_EVENT_PATH"], "utf8"));
   const github = githubClient({
     baseUrl: process.env["GITHUB_API_URL"],
@@ -74,16 +87,18 @@ if (process.env["NODE_ENV"] !== "test" && process.argv[1]?.endsWith("main.js")) 
       github,
       repo: process.env["GITHUB_REPOSITORY"],
       number: event.pull_request.number,
+      head: event.pull_request.head.sha,
       signatures: process.env["INPUT_SIGNATURES"],
       exceptions: exceptionsFrom(process.env["INPUT_EXCEPTIONS"] ?? ""),
-      warn: (text) => console.log(`::warning::${text}`),
+      warn: (text) => console.log(annotation("warning", text)),
     });
-    for (const problem of problems) console.log(`::error::${problem}`);
+    for (const problem of problems) console.log(annotation("error", problem));
     if (problems.length === 0) console.log("Every commit and the opener are covered by a signature.");
     process.exitCode = problems.length === 0 ? 0 : 1;
   } catch (error) {
     // What cannot be checked is not let through.
-    console.log(`::error::The authors could not be checked: ${error.message}. Comment recheck to try again.`);
+    const text = `The authors could not be checked: ${error.message}. Comment recheck to try again.`;
+    console.log(annotation("error", text));
     process.exitCode = 1;
   }
 }

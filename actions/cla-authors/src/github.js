@@ -26,7 +26,8 @@ export function githubClient({ baseUrl, token, fetchFn, sleep }) {
       // A write is sent once: after a lost answer it may have arrived, and a second one would repeat the comment.
       const again = method === "GET" && (status === 0 || status === 429 || status >= 500);
       if (!again || attempt === WAITS_MS.length) {
-        throw new Error(`${method} ${path}: ${status === 0 ? "no answer" : `HTTP ${status}`}`);
+        const answer = status === 0 ? "no answer" : `HTTP ${status}`;
+        throw new Error(`${method} ${path}: ${answer}`);
       }
       await sleep(WAITS_MS[attempt]);
     }
