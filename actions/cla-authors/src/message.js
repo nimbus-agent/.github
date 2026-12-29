@@ -3,7 +3,7 @@ export const MARKER = "<!-- nimbus-cla-authors -->";
 
 const SIGN = "I have read the CLA Document and I hereby sign the CLA";
 const HELP =
-  "https://docs.github.com/en/pull-requests/committing-changes-to-your-project/troubleshooting-commits/why-are-my-commits-linked-to-the-wrong-user";
+  "https://docs.github.com/en/pull-requests/how-tos/commit-changes/troubleshooting-commits#commits-are-not-linked-to-any-user";
 const MOST_NAMED = 10;
 
 function list(names) {
