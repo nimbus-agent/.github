@@ -15,3 +15,4 @@
 - [ ] Docs updated where relevant
 - [ ] Project checks pass locally
 - [ ] No secrets, credentials, or personal data in the diff
+- [ ] First contribution: CLA signed (the `cla` check comments here and says how; once for all Nimbus repositories)
