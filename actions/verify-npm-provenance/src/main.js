@@ -62,7 +62,7 @@ function runbook(pkg, version, status, detail) {
   ].join("\n");
 }
 
-if (process.env["NODE_ENV"] !== "test" && process.argv[1]?.endsWith("main.js")) {
+if (process.argv[1]?.endsWith("main.js")) {
   const pkg = process.env["INPUT_PACKAGE"] ?? "";
   const version = process.env["INPUT_VERSION"] ?? "";
   const severity = process.env["INPUT_SEVERITY"] === "monitor" ? "monitor" : "gate";

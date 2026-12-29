@@ -1,0 +1,25 @@
+name: Check who wrote a pull request
+description: >-
+  Runs after the CLA action, which judges a commit without a GitHub account by the free-text name in the commit and reads
+  only the first 100 commits. Fails unless every commit belongs to a GitHub account that signed the contributor agreement
+  and the account that opened the pull request signed it too. For `pull_request_target` jobs with `pull-requests: write`.
+
+inputs:
+  signatures:
+    description: "Path of the signatures file in nimbus-agent/.github; the CLA action's `path-to-signatures`"
+    required: true
+  exceptions:
+    description: "Logins that need no signature, separated by commas. Bots never need one."
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      # Node is preinstalled on GitHub runners; no setup-node, no install.
+      run: node "${{ github.action_path }}/src/main.js"
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+        INPUT_SIGNATURES: ${{ inputs.signatures }}
+        INPUT_EXCEPTIONS: ${{ inputs.exceptions }}
