@@ -37,6 +37,12 @@ first pull request, comment exactly
 If you contribute for a company, see the
 [Corporate CLA](https://github.com/nimbus-agent/.github/blob/main/CLA/CCLA.md).
 
+Every commit must belong to a GitHub account, and the account that opens the pull
+request must have signed as well. A commit without an account usually has an
+e-mail address that is missing in your
+[GitHub settings](https://github.com/settings/emails): add it there, then comment
+`recheck` on the pull request.
+
 ## License
 
 By contributing, you agree that your contributions are licensed under the same
